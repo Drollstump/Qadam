@@ -1,0 +1,12 @@
+{
+  "name": "qadam-plugins",
+  "description": "Qadam design plugins for Figma",
+  "owner": { "name": "Drollstump" },
+  "plugins": [
+    {
+      "name": "qadam",
+      "source": "./plugins/qadam",
+      "description": "Qadam design system: rules for building mobile Figma screens, component catalog, tokens"
+    }
+  ]
+}
