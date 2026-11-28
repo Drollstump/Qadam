@@ -1,0 +1,33 @@
+# Review — r3 / onboarding (Target SAT score, step 2 of 5)
+
+## Verdict
+
+**PASS** — no high or medium defects. Six low (polish / skill-ambiguity) findings below.
+
+Verified, with no defect found:
+- **A. Brief coverage:** step 2 of 5 → Stepper `{ Step: '2' }` + Label "Step 2 of 5" (l.164–167); back step → App bar `Type: 'Nested'` (l.143); question H1 (l.178); 5 options with 1400 selected → `Selected: s === '1400' ? 'On' : 'Off'` (l.198); helper line Caption (l.205); Primary "Continue" (l.224–227); Text "Skip for now" (l.230–233). "Missing in system: none" is correct.
+- **B. Rules:** screen frame created in the exact anatomy order (l.129–137); placement `max(c.x + c.width) + 200`, default 200, y 0 (l.125–126, 138); Content FILL×FILL, margin padding, `space/24` top/bottom/gap, clip + vertical overflow (l.150–160); Radios in `Row /` with `minHeight` = `size/touch-min`, `counterAxisAlignItems = 'CENTER'` (l.190–195); list gap `space/12`, section gap `space/16`; Action area exactly per anatomy (l.209–221); one Primary + one Text button; no Hover, no Tab bar, no desktop styles; only raw 0 values. Radio stack instead of Chips is a valid catalog choice ("One of 2–5 short options").
+- **C. Reference accuracy:** every id matches keys.md / tokens.md exactly: 147:3078, 73:460, 68:105, 66:184, page 0:1; Theme 137:2907/2906/2893/2894/2931; space 63:45/46/47/48; layout 147:2974/2975/2976, 149:2892; size 137:3033; styles H1 `S:54908f…c153e99efe92,` and Caption `S:b3e857…5b4fb0b2e7,`. Variant names/values: `Type: Nested`, `Selected: On/Off`, `State: Default`, `Type: Primary/Text`. Text names: `Title` (prop), `Label`.
+- **D. Plugin API:** the four fonts are loaded with the exact "Semi Bold" string (l.39–42); `setCurrentPageAsync` is called (l.47); every `layoutSizing*` is set after `appendChild`; the `setBoundVariableForPaint` result goes into fills/strokes (l.54, 117, 135, 213–214); TEXT props are resolved by `name#id` with a fallback to the text layer, and a miss throws (l.93–101); no `figma.notify`; ids are returned (l.239). The script would run.
+- **E. Visual:** every wide component (Stepper 480, Radios, texts) is FILL inside the 358 column. Height estimate: Content ≈ 498 against a budget of 844 − 56 − (16+48+8+48+34 = 154) = 634. The arithmetic checks out, everything is above the fold, and the order is correct.
+
+## Defects
+
+| # | severity | cat | evidence | cause | concrete fix to the skill text |
+|---|---|---|---|---|---|
+| 1 | low | E / B | App bar title `await setText(appBar, 'Title', 'Target score')` (l.146) plus H1 `"What's your target SAT score?"` (l.178): two headings that say almost the same thing. The App bar title is also not literal brief text (rule 11). | SKILL GAP: "Nested: Title = screen name; do not repeat it as a heading" does not cover a screen whose only given title is a question, or a brief that names no screen. | Text section: "Onboarding / question screens with a back step: App bar Nested Title = short label from the brief (e.g. the step name), or 'Step N of M' if the brief has nothing else. The question itself is the one `Mobile/Heading/H1` in Content. This is not a repeat." |
+| 2 | low | B | The plan says the H1 is "left-aligned so it lines up with the radio stack". The skill says "Pre-login: title `Mobile/Heading/H1`, centered, under the logo". | SKILL GAP: the centering rule assumes the logo layout and is silent for pre-login + Nested App bar. | Add: "Pre-login screens with App bar Nested: no Logo, H1 left-aligned (matches left-aligned controls)". |
+| 3 | low | B | No `Logo / Qadam` in Content, but anatomy says pre-login screens put the Logo at the top of Content. | SKILL GAP: "Use App bar Type=Nested only if the screen has a back step" does not say whether the Logo is then dropped. | Anatomy item 1: "…if the screen has a back step, use App bar Nested **instead of** the Logo (no Logo in Content)." |
+| 4 | low | C | `makeInstance('73:460', { Step: '2' })` (l.164). keys.md lists `Step: 1–5`, a range, not exact values, so I cannot confirm that '2' is the exact variant value. | SKILL GAP: the value list is abbreviated, against the skill's own "never guess a variant value". | keys.md Stepper row: `Step: 1, 2, 3, 4, 5`. Also state whether the `Label` already reads "Step N of 5" per variant, or must be set. |
+| 5 | low | B | Helper line uses `textSecondary` (l.205). The Text section says `text/muted` is for hints and `Caption` + `text/secondary` is for meta values. "You can change this later" is closer to a hint. | SKILL GAP: hint vs. supporting/meta colour is ambiguous for a free-standing helper line. | Text section: "A free-standing helper/hint line under a control group: `Caption`, `text/secondary`." (or `text/muted`; pick one explicitly). |
+| 6 | low | D | `await figma.loadFontAsync(t.fontName)` (l.99) throws if a component text layer has mixed fonts (`figma.mixed`). It is unlikely for single-style labels. | SKILL GAP (minor): the workflow says "load its font" without handling mixed fonts. | Build workflow step 3: "If `fontName === figma.mixed`, load every font from `getStyledTextSegments(['fontName'])`." |
+
+## Skill improvement suggestions
+
+1. SKILL.md › Mobile screen anatomy › Top, pre-login bullet: change the last sentence to "If the screen has a back step (e.g. onboarding step ≥ 2), use App bar `Type=Nested` instead of the Logo; Content then starts with the Stepper / first section."
+2. SKILL.md › Text, first bullet: add "Onboarding / question screens: App bar Title = the step or topic name from the brief (fallback 'Step N of M'); the question is the single `Mobile/Heading/H1`, left-aligned. This does not count as repeating the title."
+3. SKILL.md › Text: replace "Pre-login: title `Mobile/Heading/H1`, centered, under the logo" with "Pre-login with Logo: H1 centered under the logo; pre-login with App bar Nested: H1 left-aligned."
+4. SKILL.md › Screen recipes: add an **Onboarding step (pre-login, back step)** recipe: App bar Nested → Content: Stepper (FILL, `Step=N`, Label "Step N of M") → `Section / <topic>` (gap `space/16`): H1 question → Radio stack in `Row /` frames (gap `space/12`) → helper `Caption` → Action area: Primary "Continue" + Button `Type=Text` "Skip for now". Budget 633 (two buttons).
+5. references/keys.md › Stepper row: list the exact variant values `Step: 1, 2, 3, 4, 5`, and say whether `Label` is a TEXT prop or a layer and whether its default text changes per step.
+6. SKILL.md › Text, colors bullet: define the colour for a free-standing helper/hint line ("`Caption` + `text/secondary`") so it is not confused with `text/muted` placeholders.
+7. SKILL.md › Build workflow step 3: add the `figma.mixed` font-loading guard for component text layers.
