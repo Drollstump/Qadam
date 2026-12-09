@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.4.0 — 2026-12-09
+- Lesson 2 «От идеи до макета»: new skill `qadam-product-brainstorm` (SKILL.md, brief-template.md, flow-rules.md).
+- Design skill: new section «Laying out screens: section, lanes, arrows» and `references/arrows.md`
+  (arrows are clones of one connector pasted from the FigJam flowchart, attached to screens).
+- First end-to-end run: feature `sat-practice` — `features/sat-practice/brief.md`, FigJam flowchart,
+  Figma page «Practice flow» (3 lanes, 10 screens A1–C2, 9 arrows).
+- Source file moved to **SAT preparation (Copy)** `bBLsPYQ6Uo7IGUbWL72BNW` on Figma for Education:
+  pages restructured per lesson 1 (Cover, Read me, Foundations, one page per component group, Product, Archive),
+  library **published**; component/icon keys and text/effect style ids updated.
+
 ## 1.3.4 — 2026-11-28
 - Real Figma build of Sign up: Input helper lives in a frame `Helper` that is hidden except in Error (Text/Search);
   Password always shows a hint. Corrected the rule; noted that layers inside hidden instance frames can't be found.

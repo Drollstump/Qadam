@@ -109,17 +109,17 @@ Apply: `await figma.loadFontAsync({family:'Inter', style:'…'}); await textNode
 
 | Style | id | Font | Size / LH | Platform |
 |---|---|---|---|---|
-| Mobile/Display | S:49b0adee47001a6ce07eb7f1e9d83cb40d346163, | Bold | 36/44 | Mobile — big score numbers |
-| Mobile/Heading/H1 | S:54908f57462b16198738610a6518c153e99efe92, | Semi Bold | 28/36 | Mobile — screen title in content |
-| Mobile/Heading/H2 | S:685da7b5759fc47c9611cdd2a8b7f203fad8e0e0, | Semi Bold | 22/28 | Mobile — section title |
-| Mobile/Heading/H3 | S:03892aba32f5c80ad4e171c89efa5f8e6b462757, | Semi Bold | 18/24 | Mobile — card title, app bar title |
-| Mobile/Body/M | S:bd515783183ed1d5e048d12631fbe0e0c5e81313, | Regular | 16/24 | Mobile — paragraphs, question text |
-| Body/S | S:e4ad21e79e3403fbb727c93d5b3f0da3d901928e, | Medium | 16/24 | Both — secondary text |
-| Label/M | S:3e6d025b3c0d4226763bcd7c010563e8d2b7c976, | Medium | 16/24 | Both — labels of controls |
-| Caption | S:b3e857178e2acc3f4efc2b17be0a5e5b4fb0b2e7, | Medium | 14/20 | Both — hints, meta, helper |
-| Display | S:4c2d9df3491c2886902acdd2501350b0eabe2715, | Bold | 56/64 | **Desktop only** |
-| Heading/H1 · H2 · H3 | S:1bf732d6a109253c2a7a14e4cf4d685e777dfee2, · S:e55fd61ca7415c164b4d88442b2154b6f71c1b9b, · S:e950b2a73c7b3b015de266bf8b8e6590863ed9af, | Semi Bold | 40/48 · 32/40 · 24/32 | **Desktop only** |
-| Body/M | S:7ce2fb7eda518cc23709de058975bb0fbdcc73b8, | Regular | 18/28 | **Desktop only** |
+| Mobile/Display | S:0fbc70d887dd8b490a197c30fc37e3be6294170a, | Bold | 36/44 | Mobile — big score numbers |
+| Mobile/Heading/H1 | S:c9c583307b6ddc7f2547e2148a7a8faed6e89e66, | Semi Bold | 28/36 | Mobile — screen title in content |
+| Mobile/Heading/H2 | S:d26a7500af5813ac1e743dad2838162ec81b3d96, | Semi Bold | 22/28 | Mobile — section title |
+| Mobile/Heading/H3 | S:aaecf10d03b49d2062d986a92a3ed5ba54b06387, | Semi Bold | 18/24 | Mobile — card title, app bar title |
+| Mobile/Body/M | S:f058ed55b92128f4229a1b8d827344f5436e607e, | Regular | 16/24 | Mobile — paragraphs, question text |
+| Body/S | S:cf1b096dd60eb046481fc64686fef1c2a403ea49, | Medium | 16/24 | Both — secondary text |
+| Label/M | S:88c4e59a6204903664ec639fbc9ab28437f61e50, | Medium | 16/24 | Both — labels of controls |
+| Caption | S:61eaabe58e384c19f2b11c981fa88f93f7b73999, | Medium | 14/20 | Both — hints, meta, helper |
+| Display | S:7c474a64f62dd9c29852cd5244178d8274887f68, | Bold | 56/64 | **Desktop only** |
+| Heading/H1 · H2 · H3 | S:59b38693b5356feeeaf803d5a7fbbd8c00d00b81, · S:4611e2152bafe2d84197d1b5c3e602febfbc2120, · S:587264247d6fc335cd70c6be3b508a34b0be08c3, | Semi Bold | 40/48 · 32/40 · 24/32 | **Desktop only** |
+| Body/M | S:61986aa72b018bede1048a871da3250d7d4b26d7, | Regular | 18/28 | **Desktop only** |
 
 Font style strings are exact: `"Semi Bold"` (with a space), `"Bold"`, `"Regular"`, `"Medium"`.
 
@@ -127,7 +127,7 @@ Font style strings are exact: `"Semi Bold"` (with a space), `"Bold"`, `"Regular"
 
 | Style | id | Use |
 |---|---|---|
-| Shadow / Card | S:36480f92e4e1649841685e75a3ba6612688ab2ca, | Raised cards (optional on mobile; prefer border/subtle) |
-| Shadow / Modal | S:64461d408de0b02c11578d8c1b898bec099e509f, | Modal, toast |
+| Shadow / Card | S:9045347987e31ffe09e94bcc2e8248ff6ff37105, | Raised cards (optional on mobile; prefer border/subtle) |
+| Shadow / Modal | S:c4ada6f42a69519268696522a6ee18add1f10bd5, | Modal, toast |
 
 Apply: `await node.setEffectStyleIdAsync(ID)`.

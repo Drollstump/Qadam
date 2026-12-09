@@ -1,19 +1,22 @@
 ---
 name: qadam-design-system
-description: "v1.3.4 — Building mobile screens for Qadam (SAT preparation app) in Figma on the Qadam design system: component catalog with ids/keys, Theme color roles, spacing/radius/size tokens, mobile text styles, App bar and Tab bar, screen recipes (sign-in, dashboard, quiz question, settings, plans), layout and consistency rules. Use when building or reviewing any Qadam / SAT preparation screen, form, list, modal, quiz/question or onboarding layout in Figma — especially mobile (390 × 844) — or when choosing a Qadam component, color, size or token. Мобильные экраны Qadam, SAT, дизайн-система, Figma."
+description: "v1.4.0 — Building mobile screens for Qadam (SAT preparation app) in Figma on the Qadam design system: component catalog with ids/keys, Theme color roles, spacing/radius/size tokens, mobile text styles, App bar and Tab bar, screen recipes (sign-in, dashboard, quiz question, settings, plans), layout and consistency rules. Use when building or reviewing any Qadam / SAT preparation screen, form, list, modal, quiz/question or onboarding layout in Figma — especially mobile (390 × 844) — or when choosing a Qadam component, color, size or token. Also lays out a feature as a flow section (lanes, screen codes, «When:» labels, notes, arrows cloned from the FigJam flowchart) from features/<feature>/brief.md. Мобильные экраны Qadam, SAT, дизайн-система, Figma, flow, секция, сценарий по брифу."
 ---
 
 # Qadam design system — building mobile screens
 
-Source file: **SAT preparation**, fileKey `D5rEgl5mSZtecp4IdR3qvn`.
-Components live on page **Design System** (`62:15`); product screens live on page **Design** (`0:1`).
-The library is not published: create instances from node ids in this same file (see references/keys.md).
+Source file: **SAT preparation (Copy)**, fileKey `bBLsPYQ6Uo7IGUbWL72BNW` (library published).
+Pages: Cover · Read me — Colors · Typography · Spacing & Radius · Icons — Button · Input · Selection ·
+Content · Navigation · Feedback · Mobile parts — Design (desktop) · Mobile (`2004:5050`) · Practice flow ·
+UX Research — Archive. In this file create instances from node ids (references/keys.md);
+in other files import by key.
 
 | Reference | What's inside | Open when |
 |---|---|---|
 | references/keys.md | every component: id, key, size, variants, text layers, mobile usage, quirks | choosing / inserting a component |
 | references/tokens.md | Theme color roles, spacing, radius, size, text & effect styles with ids | coloring, spacing, typing |
 | references/icons.md | icon ids and usage, missing icons | you need an icon |
+| references/arrows.md | flow arrows: rules and connector-cloning code | laying out a flow section |
 | references/changelog.md | version history | updating the skill |
 
 Read keys.md and tokens.md before writing any build script. Never guess an id or a variant value —
@@ -277,7 +280,7 @@ review / results screens. Answers before check: chosen `Selected`, others `Defau
 
 1. Read this file, keys.md and tokens.md. Plan the tree (top → Content sections → bottom) and pick every
    component, variant, style and variable before writing code. Estimate Content height vs. the budget.
-2. One script: load fonts `Inter` Regular, Medium, "Semi Bold", Bold → `setCurrentPageAsync` page `0:1`
+2. One script: load fonts `Inter` Regular, Medium, "Semi Bold", Bold → `setCurrentPageAsync` page **Mobile** (`2004:5050`)
    → resolve variables (`getVariableByIdAsync`) and text styles → create the screen frame (order above)
    → append top, Content, bottom → fill Content. Set `layoutSizing*` **after** `appendChild`.
 3. Instances: `set.findChild(c => c.name === '<exact variant name>').createInstance()` or
@@ -314,3 +317,35 @@ Monthly/Yearly variant (set `Amount` and `Period` in the default format: "39 900
 no sticky action above the Tab bar (by design — do not list it unless the brief asks for one).
 "Missing in system" lists only what you could not build with system parts — rules you satisfied with an
 allowed frame belong in the plan, not there.
+
+## Laying out screens: section, lanes, arrows
+
+Before building, read features/<feature>/brief.md and the FigJam
+flowchart linked in the brief (get_figjam). Take screens, codes,
+labels and transitions from there. No brief or flowchart: ask to
+run qadam-product-brainstorm; don't build from a feature name alone.
+
+1. One feature, one section on its own page: "<Area> — flows".
+2. Section header: text style Display, x 100, y 40; a line of
+   description under it (Body/M).
+3. Lanes top to bottom along the user's path. One flowchart frame
+   is one lane. Inside a lane, screens left to right by step.
+4. A branch is its own row under the screen where it starts; the
+   branch's first screen is in the next column.
+5. The next lane starts under the last screen of the previous one,
+   the row shifted right.
+6. Lane title: Display, "<letter> · <name>", 190 px above the screens.
+7. Screen label: Heading/H2 "<code> · <name>" and Body/M
+   "When: <user action>". Bottom edge 18 px above the screen, width 480.
+8. Note: Alert, Tone=Info, width 320. One theme, so notes go to the
+   right of the screen, gap 32. What matters and why. No open
+   questions on screens: they stay in the brief.
+9. Desktop 1440 × 1024, column step 3400, row step: tallest screen +
+   600 (min 1700). Phone 390 × 844, column step 1100.
+10. Arrows: references/arrows.md — clones of one connector pasted from FigJam. Each transition on the flowchart is
+    one arrow; user actions are labeled, system transitions are not.
+11. Added or removed a screen: renumber the codes along the path with
+    no gaps, fix the labels, "When:" lines and arrows.
+12. Before handing off, take a screenshot of the section: no arrows
+    across screens, no overlapping labels, every flowchart node is
+    in the section.
