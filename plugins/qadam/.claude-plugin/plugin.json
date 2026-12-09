@@ -1,7 +1,15 @@
 {
   "name": "qadam",
-  "description": "Qadam design system: rules for building mobile Figma screens, component catalog, tokens",
-  "version": "1.3.4",
-  "author": { "name": "Drollstump" },
-  "keywords": ["figma", "design-system", "mobile"]
+  "description": "Qadam design system: rules for building Figma screens, component catalog, tokens; product brainstorm and flow sections",
+  "version": "1.4.0",
+  "author": {
+    "name": "Drollstump"
+  },
+  "keywords": [
+    "figma",
+    "design-system",
+    "mobile",
+    "brainstorm",
+    "user-flow"
+  ]
 }
