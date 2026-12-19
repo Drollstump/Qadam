@@ -1,7 +1,7 @@
 {
   "name": "qadam",
-  "description": "Qadam design system: rules for building Figma screens, component catalog, tokens; product brainstorm and flow sections",
-  "version": "1.4.0",
+  "description": "Qadam: four skills from idea to layout — product-brainstorming, grilling, idea-to-flow and the Qadam design skill (flow to design: mobile 375×812 and web 1440×1024 in Figma)",
+  "version": "1.5.0",
   "author": {
     "name": "Drollstump"
   },
@@ -9,7 +9,10 @@
     "figma",
     "design-system",
     "mobile",
+    "web",
     "brainstorm",
-    "user-flow"
+    "grilling",
+    "user-flow",
+    "flowchart"
   ]
 }
