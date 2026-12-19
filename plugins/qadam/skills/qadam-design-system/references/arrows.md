@@ -1,12 +1,16 @@
 # Arrows in a flow section
 
 ## Rules
-- Every transition on the FigJam flowchart is one arrow. User action →
-  label in the user's words ("clicked Check answer"). System transition
-  (loading, timer, error) → no label.
-- Same row: from a screen's right edge (after its notes) to the next
-  screen's left edge. Next lane: from the bottom of the screen down to
-  the top of the next one. Branch: a straight diagonal into the next column.
+- Every transition on the FigJam flowchart is one arrow, and **every arrow is
+  labelled** with the same text as on FigJam: the user's action in their words,
+  past tense ("tapped Check answer"). A path through a diamond (screen → check →
+  screen) is one arrow from screen to screen labelled with the user's action;
+  the check's answer goes into the target screen's note.
+- Same row: from a screen's right edge, at its middle (notes sit at the top of the column beside the screen, so the line passes under them) to the next
+  screen's left edge. Next lane (lesson rule): an arrow down from the bottom of the last
+  screen to the top of the first screen of the next lane, both ends near the screens' right
+  edge so it passes the lane title and label (snippet C). If a branch row is in the way, a
+  diagonal RIGHT → LEFT. Branch: a straight diagonal into the next column.
 - Straight line, weight 4, arrowhead only at the end, color accent/default.
   Label: text style Label/M, color accent/default, above the middle of the line.
 - Never across screens, labels or notes. A diagonal crosses something:
@@ -20,7 +24,10 @@ files. Ask the person to copy one arrow from the FigJam flowchart (Ctrl+C) and
 paste it on the flow page (Ctrl+V). Clone it for every transition (snippet A),
 then delete the pasted original. Only if no connector can be pasted, fall back
 to vector arrows (snippet B).
-Magnets: same row RIGHT → LEFT; next lane BOTTOM → TOP; branch RIGHT → LEFT.
+Magnets: same row RIGHT → LEFT; next lane down (snippet C) or, if blocked, RIGHT → LEFT; branch RIGHT → LEFT.
+The pasted connector can stay on page Practice flow (`2009:663`): `clone()` it and
+`appendChild` the clone to a section on another page — tested on page Flows.
+Labels and notes are cloned the same way from `206:4384` (Label · A1) and `206:4387` (Note · A1).
 If a diagonal would cross a screen or note, shift the next lane one more
 column right (done for lane C in "Practice — flows").
 
@@ -39,7 +46,15 @@ if (src) {
   a.connectorLineType = 'STRAIGHT';
   a.connectorEndStrokeCap = 'ARROW_LINES';
   a.strokeWeight = 4;
+  // label: the connector's own text, same words as on FigJam
+  if (a.text) { await figma.loadFontAsync(a.text.fontName); a.text.characters = label; }
+  a.name = 'Arrow · ' + label;
 }
+
+// C) next lane, arrow down near the right edge (positions are relative to each screen)
+a.connectorStart = { endpointNodeId: from.id, position: { x: from.width - 24, y: from.height } };
+a.connectorEnd   = { endpointNodeId: to.id,   position: { x: to.width - 24,   y: 0 } };
+// works when `to` sits under `from` (same column): the line is vertical
 
 // B) vector arrow (fallback)
 function arrow(section, x1, y1, x2, y2, paint) {

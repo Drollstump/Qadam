@@ -1,4 +1,14 @@
-# Qadam — дизайн-скилл и скилл брейншторма для Claude
+# Qadam — плагин для Claude: от идеи до макета
+
+**Четыре скилла** (v1.5.0):
+
+| # | Скилл | Откуда | Что делает |
+|---|---|---|---|
+| 1 | [`product-brainstorming`](plugins/qadam/skills/product-brainstorming/SKILL.md) | Anthropic, Apache 2.0 (без изменений, с LICENSE) | разбирает проблему, 5–7 решений, выбираем одно направление |
+| 2 | [`grilling`](plugins/qadam/skills/grilling/SKILL.md) | Matt Pocock, MIT (без изменений, с LICENSE) | вопросы раундами с рекомендуемым ответом, пока все решения не приняты |
+| 3 | [`idea-to-flow`](plugins/qadam/skills/idea-to-flow/SKILL.md) | свой | решения → `features/<feature>/brief.md` + блок-схема в FigJam |
+| 4 | [`qadam-design-system`](plugins/qadam/skills/qadam-design-system/SKILL.md) | свой (урок 1) | flow to design: секции «<Feature> — mobile» (375 × 812) и «<Feature> — web» (1440 × 1024) в Figma |
+
 
 Скилл для Claude, который собирает **мобильные экраны** SAT-платформы **Qadam** в Figma
 по правилам её дизайн-системы. Сделан по гайду «Свой дизайн-скилл для Claude», шаги 1–11.
@@ -29,8 +39,19 @@
 **Проверка (шаг 7)** — 7 раундов на изолированных агентах (21 экран) + живая сборка в Figma.
 Подробно — [`docs/TESTING.md`](docs/TESTING.md).
 
+**Финал: четыре скилла (v1.5.0)**
+- Добавлены готовые `product-brainstorming` и `grilling` вместе с LICENSE, не изменены.
+- `qadam-product-brainstorm` → `idea-to-flow`: только решения → бриф (проблема, цель и метрика, решения,
+  сценарии, таблица экранов с кодами и платформами, Cross-check) и схема FigJam (одна рамка = один сценарий,
+  экраны с кодами, ромбы без кодов, у каждой стрелки подпись действия).
+- Скилл дизайна: веб-анатомия W1–W9, flow to design F1–F14 (две секции, мобайл и веб),
+  таблица защиты «правило → UX-закон / WCAG 2.2».
+- Прогон всего пути на фиче [`study-reminder`](features/study-reminder/brief.md): бриф, схема в FigJam,
+  страница **Flows** в Figma с секциями «Study reminder — mobile» и «— web».
+  Готовый скрипт сборки секции: [`flow-build.md`](plugins/qadam/skills/qadam-design-system/references/flow-build.md).
+
 **Урок 2 «От идеи до макета» (v1.4.0)**
-- Второй скилл [`qadam-product-brainstorm`](plugins/qadam/skills/qadam-product-brainstorm/SKILL.md): вопросы по одному,
+- Второй скилл `qadam-product-brainstorm` (в v1.5.0 стал [`idea-to-flow`](plugins/qadam/skills/idea-to-flow/SKILL.md)): вопросы по одному,
   5+ решений, бриф по шаблону, блок-схема экранов в FigJam по `flow-rules.md`.
 - Бриф фичи: [`features/sat-practice/brief.md`](features/sat-practice/brief.md) — экраны A1–C2, сценарии, открытые вопросы.
 - Блок-схема в FigJam: 3 дорожки (A · Start practice, B · Answer questions, C · Results), ромб «Answer correct?».
@@ -47,12 +68,12 @@ qadam-plugins/
 ├── plugins/qadam/
 │   ├── .claude-plugin/plugin.json
 │   └── skills/
-│       ├── qadam-design-system/
-│       │   ├── SKILL.md
-│       │   └── references/ (keys.md, tokens.md, icons.md, arrows.md, changelog.md)
-│       └── qadam-product-brainstorm/
+│       ├── product-brainstorming/   (SKILL.md, LICENSE — Anthropic)
+│       ├── grilling/                (SKILL.md, agents/, LICENSE — Matt Pocock)
+│       ├── idea-to-flow/            (SKILL.md, references/brief-template.md, flow-rules.md)
+│       └── qadam-design-system/
 │           ├── SKILL.md
-│           └── references/ (brief-template.md, flow-rules.md)
+│           └── references/ (keys.md, tokens.md, icons.md, arrows.md, changelog.md)
 ├── features/sat-practice/brief.md
 ├── docs/ (TESTING.md, reviews/)
 └── README.md
@@ -68,7 +89,7 @@ qadam-plugins/
 ## Обновление
 
 Правка в `SKILL.md` или `references` → поднять версию в `plugin.json` и в начале description →
-запись в `references/changelog.md` → коммит и пуш. Текущая версия: **1.4.0**.
+запись в `references/changelog.md` → коммит и пуш. Текущая версия: **1.5.0**.
 
     /plugin marketplace update qadam-plugins
     /plugin update qadam@qadam-plugins

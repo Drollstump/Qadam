@@ -1,5 +1,28 @@
 # Changelog
 
+## 1.5.0 — 2026-12-19
+- Plugin now has **four skills**: `product-brainstorming` (Anthropic, Apache 2.0) and `grilling`
+  (Matt Pocock, MIT) copied unchanged with their LICENSE files; `qadam-product-brainstorm` became
+  `idea-to-flow` (no brainstorming of its own: decisions → brief.md + FigJam flowchart);
+  `qadam-design-system` learned **flow to design**.
+- idea-to-flow: brief template with Decisions (who/why, what, limits, every state), Platforms column,
+  Cross-check table; flowchart rules: one frame = one flow, coded rectangles, uncoded diamonds,
+  every arrow labelled.
+- Design skill: **Web screen anatomy** (W1–W9, from the desktop screens on page Design);
+  **Flow to design** (F1–F14): two sections «<Feature> — mobile» (375 × 812) and «<Feature> — web»
+  (1440 × 1024) on page Flows; **Defence** table: rule → UX law / WCAG 2.2.
+- arrows.md: every arrow labelled (same text as FigJam), notes top-aligned so arrows pass under them.
+- Rehearsal run end to end (feature `study-reminder`): brief, FigJam flowchart, page Flows with both
+  sections. Fixes from it: lane change arrow RIGHT → LEFT (BOTTOM → TOP ran into the lane title),
+  next lane shifted two columns, lane titles in `Display`, first row at y 400; new
+  `references/flow-build.md` with the tested one-call build script.
+- Matched the lesson's board: lane titles `Heading/H1` as wide as a screen; next lane = arrow down
+  (ends near the screens' right edge, past the title and label), diagonal only when a branch row blocks it.
+- Test runs on three flow shapes (coffee order like the lesson, a 3-lane mock test with long names, web):
+  fixed a lane title overlapping a wrapped label, header clearance, section size computed from the grid,
+  web section placed under mobile automatically; idea-to-flow asks for short screen names; new
+  `references/flow-check.md` (read-only check for F14: crossings, overlaps, labels, When, notes, sizes, names).
+
 ## 1.4.0 — 2026-12-09
 - Lesson 2 «От идеи до макета»: new skill `qadam-product-brainstorm` (SKILL.md, brief-template.md, flow-rules.md).
 - Design skill: new section «Laying out screens: section, lanes, arrows» and `references/arrows.md`

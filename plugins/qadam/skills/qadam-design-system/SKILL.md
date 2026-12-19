@@ -1,13 +1,13 @@
 ---
 name: qadam-design-system
-description: "v1.4.0 — Building mobile screens for Qadam (SAT preparation app) in Figma on the Qadam design system: component catalog with ids/keys, Theme color roles, spacing/radius/size tokens, mobile text styles, App bar and Tab bar, screen recipes (sign-in, dashboard, quiz question, settings, plans), layout and consistency rules. Use when building or reviewing any Qadam / SAT preparation screen, form, list, modal, quiz/question or onboarding layout in Figma — especially mobile (390 × 844) — or when choosing a Qadam component, color, size or token. Also lays out a feature as a flow section (lanes, screen codes, «When:» labels, notes, arrows cloned from the FigJam flowchart) from features/<feature>/brief.md. Мобильные экраны Qadam, SAT, дизайн-система, Figma, flow, секция, сценарий по брифу."
+description: "v1.5.0 — Building mobile (375 × 812, 390 × 844) and web (1440 × 1024) screens for Qadam (SAT preparation) in Figma on the Qadam design system: component catalog with ids/keys, Theme color roles, spacing/radius/size tokens, mobile and desktop text styles, App bar / Tab bar / Top bar, screen recipes, layout rules, and the UX-law / WCAG 2.2 reason behind each rule for the defence. Flow to design: builds a feature from features/<feature>/brief.md and its FigJam flowchart as two Figma sections, «<Feature> — mobile» and «<Feature> — web», with lanes, «code · name» labels, «When:» lines, notes and arrows cloned from FigJam. Use when building or reviewing any Qadam / SAT screen, form, list, modal, quiz or onboarding layout in Figma, mobile or web, when laying out a flow from a brief and flowchart, or when choosing a Qadam component, color, size or token. Мобайл и веб, flow to design, по брифу и схеме, секция, дизайн-система Qadam."
 ---
 
-# Qadam design system — building mobile screens
+# Qadam design system — building mobile and web screens
 
 Source file: **SAT preparation (Copy)**, fileKey `bBLsPYQ6Uo7IGUbWL72BNW` (library published).
 Pages: Cover · Read me — Colors · Typography · Spacing & Radius · Icons — Button · Input · Selection ·
-Content · Navigation · Feedback · Mobile parts — Design (desktop) · Mobile (`2004:5050`) · Practice flow ·
+Content · Navigation · Feedback · Mobile parts — Design (desktop) · Mobile (`2004:5050`) · Practice flow · Flows ·
 UX Research — Archive. In this file create instances from node ids (references/keys.md);
 in other files import by key.
 
@@ -16,7 +16,9 @@ in other files import by key.
 | references/keys.md | every component: id, key, size, variants, text layers, mobile usage, quirks | choosing / inserting a component |
 | references/tokens.md | Theme color roles, spacing, radius, size, text & effect styles with ids | coloring, spacing, typing |
 | references/icons.md | icon ids and usage, missing icons | you need an icon |
-| references/arrows.md | flow arrows: rules and connector-cloning code | laying out a flow section |
+| references/arrows.md | flow arrows: rules and connector-cloning code | flow to design (two sections) |
+| references/flow-build.md | tested script that builds a whole flow section in one call | flow to design, fast |
+| references/flow-check.md | read-only script: crossings, overlaps, labels, When lines, notes, sizes, names | F14, before handing off |
 | references/changelog.md | version history | updating the skill |
 
 Read keys.md and tokens.md before writing any build script. Never guess an id or a variant value —
@@ -318,34 +320,116 @@ no sticky action above the Tab bar (by design — do not list it unless the brie
 "Missing in system" lists only what you could not build with system parts — rules you satisfied with an
 allowed frame belong in the plan, not there.
 
-## Laying out screens: section, lanes, arrows
+## Web screen anatomy (1440 × 1024)
 
-Before building, read features/<feature>/brief.md and the FigJam
-flowchart linked in the brief (get_figjam). Take screens, codes,
-labels and transitions from there. No brief or flowchart: ask to
-run qadam-product-brainstorm; don't build from a feature name alone.
+Taken from the desktop screens on page **Design** (`0:1`). Web uses the desktop text styles
+(`Display`, `Heading/H1–H3`, `Body/M`) plus the shared `Body/S`, `Label/M`, `Caption`.
+Mobile-only components (`App bar (mobile)`, `Tab bar (mobile)`) never appear on web.
 
-1. One feature, one section on its own page: "<Area> — flows".
-2. Section header: text style Display, x 100, y 40; a line of
-   description under it (Body/M).
-3. Lanes top to bottom along the user's path. One flowchart frame
-   is one lane. Inside a lane, screens left to right by step.
-4. A branch is its own row under the screen where it starts; the
-   branch's first screen is in the next column.
-5. The next lane starts under the last screen of the previous one,
-   the row shifted right.
-6. Lane title: Display, "<letter> · <name>", 190 px above the screens.
-7. Screen label: Heading/H2 "<code> · <name>" and Body/M
-   "When: <user action>". Bottom edge 18 px above the screen, width 480.
-8. Note: Alert, Tone=Info, width 320. One theme, so notes go to the
-   right of the screen, gap 32. What matters and why. No open
-   questions on screens: they stay in the brief.
-9. Desktop 1440 × 1024, column step 3400, row step: tallest screen +
-   600 (min 1700). Phone 390 × 844, column step 1100.
-10. Arrows: references/arrows.md — clones of one connector pasted from FigJam. Each transition on the flowchart is
-    one arrow; user actions are labeled, system transitions are not.
-11. Added or removed a screen: renumber the codes along the path with
-    no gaps, fix the labels, "When:" lines and arrows.
-12. Before handing off, take a screenshot of the section: no arrows
-    across screens, no overlapping labels, every flowchart node is
-    in the section.
+- **W1 · Frame.** 1440 × 1024, fill `surface/subtle`, vertical auto-layout, padding 0. Content may make
+  the frame taller (HUG height, min 1024) — never cut content off.
+- **W2 · Top.** Logged-in screens: `Top bar` (1440 × 72), `Active` = current root area.
+  Focus mode (questions, a running set, checkout): no Top bar — an `Exam bar` row 72 tall: Button
+  `Type=Text` "Exit" left, title `Label/M` FILL, timer meta line right. Nested pages under the Top bar
+  start with `Back link` above the page title.
+- **W3 · Content.** Frame `Content`: x 80, y 120 (48 below the bar, `space/48`), width 1280
+  (side margins 80), vertical auto-layout, gap `space/32`. Page title `Heading/H1`; section titles
+  `Heading/H2`; card titles `Heading/H3`; paragraphs `Body/M`.
+- **W4 · Two columns.** When the screen has a main task plus supporting info: `Row` with `Main`
+  840 + gap `space/24` + `Side` 416 (as on Home and Question). Main holds the brief's key element;
+  Side holds progress, question map, tips. One column screens (forms, plans) center the content.
+- **W5 · Cards.** `Card / <name>`: fill `surface/default`, 1 px `border/subtle`, `radius/lg`,
+  padding `space/24`, gap `space/16`. Stat cards in a row of 4 (each FILL, gap `space/24`).
+- **W6 · Actions.** No sticky Action area on web. The Primary Button sits at the end of the block it
+  submits (form footer, question footer right-aligned), HUG width. At most one Primary per screen.
+  Hover states are allowed on web only as a separate state screen, never as the default.
+- **W7 · Pre-login.** Split layout: `Brand panel` 540 wide on the left (Logo, headline `Display`,
+  decorative `brand/decor` shapes), the form (width 516, `Form` gap `space/24`) centered in the rest.
+- **W8 · Same content as mobile.** The web screen with code X shows the same data, copy and states as
+  the mobile screen X; only the layout changes (columns, Top bar instead of App bar + Tab bar).
+- **W9 · Dialogs on web.** Modal keeps its 480 width, centered in a 1440 × 1024 `Overlay` with the
+  same Scrim (node opacity 0.6) as on mobile.
+
+## Flow to design: two sections, lanes, arrows
+
+Input: `features/<feature>/brief.md` and the FigJam flowchart linked in it (`get_figjam`).
+Take screens, codes, names, "When" actions and transitions from there. No brief or no flowchart:
+ask to run `idea-to-flow` first; never build from a feature name alone.
+
+- **F1 · Two sections.** One feature = two sections on the page **Flows** (create it if missing, before
+  Archive): "<Feature> — mobile" and "<Feature> — web". Web section 600 px below the mobile one.
+  Both have the same codes, lanes and arrows.
+- **F2 · Sizes.** Mobile screens **375 × 812**, web screens **1440 × 1024**. Mobile at 375: set the
+  size raw (the `layout/mobile-*` variables are 390 × 844 — do not bind width/height); content column
+  = 375 − 2 × 16 = **343** (replaces 358 in Hard rule 7); visible budgets shrink by 32 (root with Tab
+  bar 666). App bar, Tab bar, Action area are FILL, so they follow the 375 width.
+- **F3 · Screens from the system.** Every screen is built by the rules above: mobile by the anatomy and
+  Hard rules, web by W1–W9. Data is the same on every screen and both platforms (one student,
+  one set, one score). Placeholder text ("Title", "Lorem") is a mistake.
+- **F4 · Header.** Section header: `Display`, x 100, y 40, text "<Feature> — mobile" (or web);
+  one line of description under it in `Body/M`, `text/secondary`, y 112. The first row of screens
+  starts at y 400 (lane title at 210), so the header and the first lane title don't touch.
+- **F5 · Lanes.** Lanes go top to bottom along the user's path; one flowchart frame = one lane.
+  Inside a lane, screens go left to right by step. Lane title (lesson: Heading Size=L): text style
+  `Heading/H1`, "<letter> · <name>", 190 px above the lane's screens (higher when a wrapped title or
+  label needs it: always 16 px above the first screen's label), never wider than the screen minus 48
+  (longer titles wrap), so an arrow down near the screen's right edge passes it.
+- **F6 · Branches.** A branch (error, empty, other answer) is its own row under the screen where it
+  starts; the branch's first screen sits in the next column.
+- **F7 · Next lane.** As in the lesson: the next lane's first screen goes **straight under the last
+  screen of the previous lane** (same column, so the row is shifted right against the lane start) and the
+  move is **an arrow down** (BOTTOM → TOP). Attach both ends near the screens' right edge
+  (`position: {x: width − 24, …}`, arrows.md snippet C), so the line runs past the lane title and the
+  screen label. Only when that column is taken (a branch row sits under the last screen) start the new
+  lane two columns right and draw a straight diagonal RIGHT → LEFT; run the check (F14) — it reports any
+  screen the diagonal crosses.
+- **F8 · Screen label.** Above every screen, bottom edge 18 px above it, width 480 (mobile: 327 =
+  375 − 48, so the arrow-down lane stays free):
+  `Heading/H2` "<code> · <name>" and under it `Body/M` "When: <user action from the brief>"
+  ("When: tapped Start practice"). Never "When: state = …".
+- **F9 · Note.** Every screen has a note: Alert `Tone=Info`, width 320, to the right of the screen
+  (one theme), gap 32, **top-aligned with the screen** (the arrow leaves at the screen's middle and
+  passes under it; several notes stack with gap 12 and must end above the middle). Title = 1–3 words, Message = what matters on this screen and why (a rule, a limit,
+  a state). No open questions on screens — they stay in the brief.
+- **F10 · Grid.** Mobile: column step 1100 (screen 375 + gap 32 + note 320 + room for the arrow
+  label), row step = tallest screen in the row + 600. Web: column step 3400, row step 1700
+  (tallest + 600 if taller).
+- **F11 · Frame name.** "<Area> / <code> · <name> · <theme>" (as in the lesson), e.g.
+  "Practice / B2 · Answer selected · light". The platform is in the section name, not the frame name.
+- **F12 · Arrows.** Only clones of the connector pasted from FigJam (`references/arrows.md`). Each
+  transition on the flowchart is one arrow with the same label. Arrows never cross screens, labels
+  or notes; a diagonal that would cross something means move the screens first. A transition through a
+  diamond becomes one arrow from screen to screen, labelled with the user's action (the diamond's answer
+  goes to the note).
+- **F13 · Renumbering.** Added or removed a screen: renumber the codes along the path with no gaps and
+  fix the brief, FigJam, labels, "When:" lines and arrows together.
+- **F14 · Check before handing off.** Run `references/flow-check.md` (it must return no issues), then
+  screenshot each section. Every flowchart rectangle has one screen
+  in each section with the same code; no arrow crosses a screen; no label overlaps; every screen has a
+  label, a "When:" line and a note. Tick the brief's "Cross-check" columns "Figma mobile" and "Figma web".
+- **F15 · Fast build.** `references/flow-build.md` holds the tested script that builds a whole section
+  in one `use_figma` call (screens, labels, notes, arrows). Copy it, change only the feature data
+  (SCREENS, pos, when, notes, arrows), run it once for mobile and once for web.
+
+## Defence: which rule placed what, and why
+
+For the defence, name the element, the rule in this skill that placed it, and the law behind it.
+
+| Element and rule | UX law / WCAG 2.2 | Why |
+|---|---|---|
+| Primary button full width at the bottom of a mobile screen, in the Action area (anatomy 3, Hard rule 9) | **Fitts's law** | A big target close to the thumb is faster to hit. |
+| One Primary per screen (Self-check, W6) | **Hick's law** | Fewer equal choices → faster decision. |
+| Tap targets ≥ 44 × 44, pills in `Hit /` frames (Hard rule 8) | **WCAG 2.2 — 2.5.8 Target Size (Minimum), AA** (24 × 24) — we exceed it and meet 2.5.5 Target Size (Enhanced, AAA, 44 × 44) | Fewer mis-taps, easier for motor impairments. |
+| Errors as Input `State=Error` + helper text, Alert for screen errors (Catalog) | **WCAG 2.2 — 3.3.1 Error Identification (A)** and **3.3.3 Error Suggestion (AA)** | The error is named in text, not only by color, and says how to fix it. |
+| Text colors only from Theme roles `text/primary` / `text/secondary` on `surface/*` (Hard rule 3) | **WCAG 2.2 — 1.4.3 Contrast (Minimum), AA** (4.5 : 1) | The roles were picked to pass contrast; raw hex could break it. |
+| Correct / Incorrect answer = color **and** a feedback Alert with text (Question recipe) | **WCAG 2.2 — 1.4.1 Use of Color (A)** | Color is never the only signal. |
+| Same components, places and names on every screen and both platforms (Hard rule 1, W8) | **Jakob's law**, **WCAG 2.2 — 3.2.4 Consistent Identification (AA)** | Users reuse what they learned on the previous screen. |
+| Nothing sticky over content; Modal centered over a Scrim (Dialogs) | **WCAG 2.2 — 2.4.11 Focus Not Obscured (Minimum), AA** | The focused control is never hidden behind a bar. |
+| Sign-in without puzzles, password field with "Show password" (Sign in recipe) | **WCAG 2.2 — 3.3.8 Accessible Authentication (Minimum), AA** | No memory or cognitive test to log in; paste and password managers work. |
+| Data is the same on every screen and both platforms; a step never asks again for what was given (F3, W8) | **WCAG 2.2 — 3.3.7 Redundant Entry (A)** | Information the user already gave is not asked again. |
+| Sections grouped with gap 24, items in a section with 12–16 (anatomy 2) | **Law of proximity** (Gestalt) | Things close together read as one group. |
+| Question split into steps with a progress map (Question pills, Stepper) | **Miller's law**, **Goal-gradient effect** | Small chunks; visible progress makes people finish. |
+| Skeleton in the final layout while loading (Catalog) | **Doherty threshold** | The screen feels responsive under 400 ms. |
+
+How to show it: open this file, point to the rule (e.g. "Hard rule 8" or "F9"), then point to the
+element on the Figma screen it placed.
