@@ -1,6 +1,6 @@
 # AI tutor and weekly league
 
-Version 1 · 2026-12-19 · Dilnaz Urbayeva
+Version 1 · 2026-12-19 · Asset Kuanyshkaliyev
 
 ## Problem
 A student practising for the SAT gets a question wrong and only sees the right letter, so the same

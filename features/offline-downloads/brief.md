@@ -1,6 +1,6 @@
 # Offline downloads
 
-Version 1 · 2026-12-19 · Dilnaz Urbayeva
+Version 1 · 2026-12-19 · Asset Kuanyshkaliyev
 
 ## Problem
 A student preparing for the SAT often has time to practise where the internet is weak or costly:
@@ -41,4 +41,72 @@ Web shows only A1, B1, B2 and D2 (see the Platforms column).
 1. Opens a module and taps "Download module" (A1).
 2. No Wi-Fi and mobile data not allowed: sees "Waiting for Wi-Fi" (A4) and taps "Download on mobile data".
 3. Sees the download progress (A2).
-4. Enough
+4. Enough space: "Downloaded" (A3). Not enough space: "Not enough space" (A5).
+
+### B · Manage downloads
+1. Opens Profile › Downloads. No downloads: empty state (B1).
+2. Has downloads: list with sizes and storage bar, can remove a module (B2).
+3. A download stopped: the module shows "Download interrupted" with "Try again" (B3).
+
+### C · Study offline
+1. Opens a downloaded lesson with no internet. Subscription checked in the last 30 days: practice
+   works with the "Offline" badge (C1).
+2. Not checked for over 30 days: "Connect to keep studying" (C2).
+
+### D · Sync progress
+1. The phone is back online: "Syncing 18 answers" (D1).
+2. Sync finished: "All answers synced" (D2). Sync failed: "Couldn't sync, answers are kept on this phone" (D3).
+
+## Screens
+| Code | Screen | When we show it (user action) | What's on it | States | Platforms |
+|---|---|---|---|---|---|
+| A1 | Module | opened Practice › Algebra module | module, 6 lessons, size 48 MB, "Download module" (web: "Downloads work in the app") | default | mobile, web |
+| A2 | Downloading | tapped Download module | progress bar 50%, "3 of 6 lessons", "Cancel" | loading | mobile |
+| A3 | Downloaded | waited, the download finished | success alert, "Available offline", "Start practice" | success | mobile |
+| A4 | Waiting for Wi-Fi | tapped Download module without Wi-Fi | alert "Waiting for Wi-Fi", "Download on mobile data" | warning | mobile |
+| A5 | Not enough space | waited, storage ran out | error alert "Not enough space · need 48 MB, 20 MB free", "Manage downloads" | error | mobile |
+| B1 | Downloads empty | opened Profile › Downloads with no downloads | empty state, "Browse modules" | empty | mobile, web |
+| B2 | Downloads | downloaded a module | storage bar, list of modules with sizes, "Remove" | default | mobile, web |
+| B3 | Download interrupted | came back after the download stopped | error alert "Download interrupted", "Try again" | error | mobile |
+| C1 | Offline practice | opened a lesson with no internet | "Offline" badge, question, "Answer saved on this phone" | default | mobile |
+| C2 | Access paused | opened a lesson offline after 30 days | warning alert "Connect to keep studying", "Try again" | error | mobile |
+| D1 | Syncing | connected to the internet | info alert "Syncing 18 answers", progress | loading | mobile |
+| D2 | Synced | waited, sync finished | success alert "All answers synced", stats (18 answers, streak 8 days) | success | mobile, web |
+| D3 | Sync failed | waited, sync failed | error alert "Couldn't sync", "Try again", answers kept | error | mobile |
+
+## Rules and constraints
+- Download only on Wi-Fi by default; mobile data needs one tap.
+- Downloaded modules work offline for 30 days; then one online check.
+- Sync conflict: the latest answer wins; nothing is deleted.
+- Example data: student Aruzhan, module "Algebra: linear equations" (6 lessons, 48 MB),
+  Qadam uses 144 MB, 1.2 GB free; 18 answers to sync; streak 8 days.
+
+## Open questions
+| # | Question | Who decides |
+|---|---|---|
+| 1 | Is offline part of the Free plan or Premium only? | product owner |
+| 2 | Should downloads include video explanations (bigger size)? | content team |
+
+## Flowchart
+FigJam: "Qadam — Offline downloads flow" (frames A–D) — https://www.figma.com/board/M765j88SOv0kLKFiEu2Uef?node-id=23-190
+
+## Figma
+Page **Flows**: sections «Offline downloads — mobile» (https://www.figma.com/design/bBLsPYQ6Uo7IGUbWL72BNW?node-id=2102-1827)
+and «Offline downloads — web» (https://www.figma.com/design/bBLsPYQ6Uo7IGUbWL72BNW?node-id=2103-2394).
+
+## Cross-check
+| Code | In brief | On flowchart | Figma mobile | Figma web |
+|---|---|---|---|---|
+| A1 | ✓ | ✓ | ✓ | ✓ |
+| A2 | ✓ | ✓ | ✓ | — (mobile only) |
+| A3 | ✓ | ✓ | ✓ | — (mobile only) |
+| A4 | ✓ | ✓ | ✓ | — (mobile only) |
+| A5 | ✓ | ✓ | ✓ | — (mobile only) |
+| B1 | ✓ | ✓ | ✓ | ✓ |
+| B2 | ✓ | ✓ | ✓ | ✓ |
+| B3 | ✓ | ✓ | ✓ | — (mobile only) |
+| C1 | ✓ | ✓ | ✓ | — (mobile only) |
+| C2 | ✓ | ✓ | ✓ | — (mobile only) |
+| D1 | ✓ | ✓ | ✓ | — (mobile only) |
+| D2 | ✓ | ✓ | ✓ | ✓ |
+| D3 | ✓ | ✓ | ✓ | — (mobile only) |

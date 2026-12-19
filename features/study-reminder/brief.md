@@ -1,6 +1,6 @@
 # Study reminder
 
-Version 1 · 2026-12-19 · Dilnaz Urbayeva (rehearsal run before the final)
+Version 1 · 2026-12-19 · Asset Kuanyshkaliyev (rehearsal run before the final)
 
 ## Problem
 A student preparing for the SAT practises well for a few days and then skips
