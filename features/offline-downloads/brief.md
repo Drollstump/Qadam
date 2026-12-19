@@ -13,7 +13,7 @@ account when the phone is back online. Metric: share of active students who prac
 week (goes up); secondary: share of offline answers that sync within 24 hours.
 
 ## Decisions
-- **Direction:** download whole modules in the mobile app (chosen over single questions: a module
+- **Direction:** download whole modules (video lessons + questions) in the mobile app (chosen over single questions: a module
   is one tap and covers a week of practice).
 - **Who uses it and why:** students who practise in the Qadam app on a phone with weak or costly
   internet; they want to keep their streak without mobile data.
@@ -60,11 +60,11 @@ Web shows only A1, B1, B2 and D2 (see the Platforms column).
 ## Screens
 | Code | Screen | When we show it (user action) | What's on it | States | Platforms |
 |---|---|---|---|---|---|
-| A1 | Module | opened Practice › Algebra module | module, 6 lessons, size 48 MB, "Download module" (web: "Downloads work in the app") | default | mobile, web |
+| A1 | Module | opened Practice › Algebra module | module, 6 video lessons + 60 questions, size 48 MB, "Download module" (web: "Downloads work in the app") | default | mobile, web |
 | A2 | Downloading | tapped Download module | progress bar 50%, "3 of 6 lessons", "Cancel" | loading | mobile |
 | A3 | Downloaded | waited, the download finished | success alert, "Available offline", "Start practice" | success | mobile |
 | A4 | Waiting for Wi-Fi | tapped Download module without Wi-Fi | alert "Waiting for Wi-Fi", "Download on mobile data" | warning | mobile |
-| A5 | Not enough space | waited, storage ran out | error alert "Not enough space · need 48 MB, 20 MB free", "Manage downloads" | error | mobile |
+| A5 | Not enough space | waited, storage ran out | error alert "Not enough space · needs 24 MB more, 20 MB free", "Manage downloads" | error | mobile |
 | B1 | Downloads empty | opened Profile › Downloads with no downloads | empty state, "Browse modules" | empty | mobile, web |
 | B2 | Downloads | downloaded a module | storage bar, list of modules with sizes, "Remove" | default | mobile, web |
 | B3 | Download interrupted | came back after the download stopped | error alert "Download interrupted", "Try again" | error | mobile |
@@ -72,13 +72,13 @@ Web shows only A1, B1, B2 and D2 (see the Platforms column).
 | C2 | Access paused | opened a lesson offline after 30 days | warning alert "Connect to keep studying", "Try again" | error | mobile |
 | D1 | Syncing | connected to the internet | info alert "Syncing 18 answers", progress | loading | mobile |
 | D2 | Synced | waited, sync finished | success alert "All answers synced", stats (18 answers, streak 8 days) | success | mobile, web |
-| D3 | Sync failed | waited, sync failed | error alert "Couldn't sync", "Try again", answers kept | error | mobile |
+| D3 | Sync failed | waited, sync failed | error alert "Couldn't sync", 6 of 18 synced, 12 kept on the phone, "Try again" | error | mobile |
 
 ## Rules and constraints
 - Download only on Wi-Fi by default; mobile data needs one tap.
 - Downloaded modules work offline for 30 days; then one online check.
 - Sync conflict: the latest answer wins; nothing is deleted.
-- Example data: student Aruzhan, module "Algebra: linear equations" (6 lessons, 48 MB),
+- Example data: student Aruzhan, module "Algebra: linear equations" (6 video lessons of about 8 min + 60 questions, 48 MB),
   Qadam uses 144 MB, 1.2 GB free; 18 answers to sync; streak 8 days.
 
 ## Open questions
@@ -88,7 +88,7 @@ Web shows only A1, B1, B2 and D2 (see the Platforms column).
 | 2 | Should downloads include video explanations (bigger size)? | content team |
 
 ## Flowchart
-FigJam: "Qadam — Offline downloads flow" (frames A–D) — https://www.figma.com/board/M765j88SOv0kLKFiEu2Uef?node-id=23-190
+FigJam: "Qadam — Offline downloads flow" (frames A–D) — https://www.figma.com/board/M765j88SOv0kLKFiEu2Uef?node-id=26-190
 
 ## Figma
 Page **Flows**: sections «Offline downloads — mobile» (https://www.figma.com/design/bBLsPYQ6Uo7IGUbWL72BNW?node-id=2102-1827)
