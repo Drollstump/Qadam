@@ -1,12 +1,14 @@
 {
   "name": "qadam-plugins",
   "description": "Qadam design plugins for Figma",
-  "owner": { "name": "Drollstump" },
+  "owner": {
+    "name": "Drollstump"
+  },
   "plugins": [
     {
       "name": "qadam",
       "source": "./plugins/qadam",
-      "description": "Qadam design system: rules for building mobile Figma screens, component catalog, tokens"
+      "description": "Qadam: product-brainstorming, grilling, idea-to-flow and the Qadam design skill (mobile and web screens in Figma from a brief and a FigJam flowchart)"
     }
   ]
 }
